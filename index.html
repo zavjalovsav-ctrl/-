@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ДАЙ МНЕ СОЛЬ!</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#171923;color:#fff;touch-action:manipulation}
+#game{position:relative;width:100%;height:100%;max-width:900px;margin:auto;overflow:hidden;background:linear-gradient(#9ddcf4 0 34%,#f5c66d 34% 62%,#2468b9 62% 100%)}
+.window{position:absolute;top:8%;left:6%;width:88%;height:29%;border:9px solid #ef9a24;background:linear-gradient(#8ed7fa 0 65%,#77b85a 65%);border-radius:8px;box-shadow:0 5px 0 #9a541a}
+.window:before,.window:after{content:"";position:absolute;background:#f4a52c}
+.window:before{width:8px;height:100%;left:50%}.window:after{height:8px;width:100%;top:55%}
+.cloud{position:absolute;top:18%;left:18%;font-size:35px;opacity:.8}
+.plant{position:absolute;right:10%;top:26%;font-size:34px}
+.sign{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-weight:1000;font-size:clamp(20px,5vw,36px);color:#fff;text-shadow:3px 4px #8c4318,-1px -1px #8c4318;white-space:nowrap}
+.customer{position:absolute;left:50%;top:28%;transform:translateX(-50%);width:min(48vw,270px);height:min(48vw,270px);max-height:31vh;border-radius:48% 50% 45% 48%;background:radial-gradient(circle at 35% 25%,#ffe56a,#ffae19 62%,#e77b08);border:5px solid #9b510d;box-shadow:inset -12px -10px 0 #d9780a,0 12px 0 #75400d;z-index:3;animation:bob 2.2s ease-in-out infinite}
+.customer:before{content:"";position:absolute;top:-8%;left:43%;width:17%;height:17%;background:#f49a11;border-radius:50%;border:3px solid #9b510d}
+.eye{position:absolute;top:32%;width:12%;height:15%;background:white;border:3px solid #512a12;border-radius:50%}.eye:after{content:"";position:absolute;width:38%;height:48%;background:#20120c;border-radius:50%;left:42%;top:28%}.eye.l{left:28%}.eye.r{right:28%}
+.cheek{position:absolute;top:54%;width:18%;height:10%;background:#f47b55;border-radius:50%;opacity:.7}.cheek.l{left:14%}.cheek.r{right:14%}
+.mouth{position:absolute;left:41%;top:54%;width:19%;height:14%;border-bottom:5px solid #57210c;border-radius:0 0 50% 50%}
+.body{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:65%;height:38%;background:#7539a8;border:4px solid #46205f;border-radius:40% 40% 10% 10%;z-index:-1}
+.table{position:absolute;z-index:4;left:-5%;width:110%;height:17%;bottom:18%;background:linear-gradient(#3d98ed,#1261bd);border-top:8px solid #b8eaff;border-radius:50% 50% 0 0;box-shadow:0 -6px 0 #174d92}
+.plate{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:24%;height:45%;background:#fff1c8;border:6px solid #e8b85f;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}
+.dialog{position:absolute;z-index:8;top:5%;left:50%;transform:translateX(-50%);width:88%;text-align:center;padding:10px 12px;background:#171923e8;border:3px solid #ffd34e;border-radius:15px;font-weight:900;font-size:clamp(17px,4.5vw,26px);text-shadow:1px 2px #000;box-shadow:0 5px 0 #75400d}
+.foodbar{position:absolute;z-index:9;bottom:2%;left:3%;right:3%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.food{min-height:75px;border:3px solid #ffe18a;border-radius:14px;background:linear-gradient(#fff7dc,#e9b86a);color:#35200d;font-size:clamp(26px,7vw,42px);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 #9b5b24;cursor:pointer;user-select:none}
+.food small{font-size:clamp(10px,2.7vw,14px);font-weight:900}
+.food:active{transform:translateY(4px);box-shadow:0 1px 0 #9b5b24}
+.hud{position:absolute;z-index:10;right:4%;top:2%;background:#f47723;border:3px solid #ffe18a;border-radius:10px;padding:7px 12px;font-weight:900}
+.overlay{position:absolute;z-index:20;inset:0;background:#111827eF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.overlay h1{font-size:clamp(32px,9vw,64px);color:#ffce42;text-shadow:4px 5px #8b3e12;margin:0 0 12px}
+.overlay p{font-size:18px;max-width:480px;line-height:1.4}
+button.main{border:0;border-radius:16px;padding:15px 34px;background:#ffbd31;color:#49240a;font-weight:1000;font-size:22px;box-shadow:0 6px #a85a16}
+button.main:active{transform:translateY(4px);box-shadow:0 2px #a85a16}
+#toast{position:absolute;z-index:15;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(22px,6vw,40px);font-weight:1000;color:#fff;text-shadow:3px 3px #000;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(min-width:700px){.foodbar{max-width:650px;left:50%;right:auto;width:90%;transform:translateX(-50%)}.customer{top:29%}}
+</style>
+</head>
+<body>
+<div id="game">
+ <div class="sign">КАФЕ «ПОПА-ПОПА»</div>
+ <div class="window"><div class="cloud">☁️</div><div class="plant">🌳</div></div>
+ <div class="dialog" id="dialog">Нажми «Играть», чтобы начать!</div>
+ <div class="hud">⭐ <span id="score">0</span>　❤️ <span id="lives">3</span></div>
+ <div class="customer" id="customer"><div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth"></div><div class="body"></div></div>
+ <div class="table"><div class="plate"></div></div>
+ <div id="toast"></div>
+ <div class="foodbar" id="foodbar">
+  <button class="food" data-food="salt">🧂<small>СОЛЬ</small></button>
+  <button class="food" data-food="sandwich">🥪<small>БУТЕРБРОД</small></button>
+  <button class="food" data-food="bread">🍞<small>ХЛЕБ</small></button>
+  <button class="food" data-food="pepper">🌶️<small>ПЕРЕЦ</small></button>
+ </div>
+ <div class="overlay" id="start">
+  <h1>ДАЙ МНЕ СОЛЬ!</h1>
+  <p>Странный посетитель пришёл в кафе. Выполняй его заказы, нажимая на правильную еду. Не перепутай, а то он начнёт орать!</p>
+  <button class="main" id="play">ИГРАТЬ</button>
+ </div>
+ <div class="overlay" id="end" style="display:none">
+  <h1>КОНЕЦ СМЕНЫ</h1><p id="result">Ты справился!</p><button class="main" id="again">ЕЩЁ РАЗ</button>
+ </div>
+</div>
+<script>
+const orders=[
+ {food:"salt",say:"ДАЙ МНЕ СОЛЬ!",ok:"ВОТ ТЕБЕ СОЛЬ! 🧂"},
+ {food:"sandwich",say:"ДАЙ МНЕ БУТЕРБРОД!",ok:"НЯМ НЯМ БУТЕРБРОД! 🥪"},
+ {food:"bread",say:"ХНИ НАМ НО НОМ!",ok:"ХРУМ-ХРУМ! 🍞"},
+ {food:"pepper",say:"ДАЙ МНЕ ПЕРЕЦ!",ok:"ОГО, ОСТРО! 🌶️"},
+ {food:"salt",say:"ПОПА ПОПА... СОЛЬ!!!",ok:"СОЛЬ!!!"}
+];
+let score=0,lives=3,turn=0,active=false,locked=false;
+const $=id=>document.getElementById(id);
+function update(){ $("score").textContent=score;$("lives").textContent=lives; }
+function next(){
+ if(!active)return;
+ locked=false;
+ const o=orders[Math.floor(Math.random()*orders.length)];
+ window.current=o;
+ $("dialog").textContent=o.say;
+}
+function say(text){
+ const t=$("toast");t.textContent=text;t.style.opacity=1;
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.opacity=0,850);
+}
+function choose(food){
+ if(!active||locked)return;
+ locked=true;
+ if(food===window.current.food){
+  score+=10;turn++;update();say(window.current.ok);
+  $("customer").style.transform="translateX(-50%) scale(1.06)";
+  setTimeout(()=>{$("customer").style.transform="translateX(-50%)";if(turn>=12){finish(true)}else next()},850);
+ }else{
+  lives--;update();say("НЕЕЕЕТ!!! ПОПАААА 😱");
+  $("customer").style.filter="hue-rotate(330deg)";
+  setTimeout(()=>{$("customer").style.filter="";if(lives<=0)finish(false);else next()},900);
+ }
+}
+function start(){
+ score=0;lives=3;turn=0;active=true;update();
+ $("start").style.display="none";$("end").style.display="none";
+ next();
+}
+function finish(win){
+ active=false;
+ $("result").textContent=win?`Ты обслужил посетителя! Счёт: ${score} ⭐`:`Посетитель ушёл недовольным... Счёт: ${score} ⭐`;
+ $("end").style.display="flex";
+}
+document.querySelectorAll(".food").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.food)));
+$("play").addEventListener("click",start);$("again").addEventListener("click",start);
+</script>
+</body>
+</html>
